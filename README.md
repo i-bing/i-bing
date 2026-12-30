@@ -5,5 +5,5 @@ My apps: [Toki](https://github.com/i-bing/Toki) is a lightweight native macOS me
 **Latest Releases**
 
 <!-- recent_releases starts -->
-• [Toki V1.0.0 First Light](https://github.com/i-bing/Toki/releases/tag/v1.0.0) - 2026-12-30
+• [Toki V0.0.1](https://github.com/i-bing/Toki/releases/tag/v0.0.1) - 2026-12-30
 <!-- recent_releases ends -->
