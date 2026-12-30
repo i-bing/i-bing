@@ -28,15 +28,12 @@ EMOJI_RE = re.compile(
 )
 
 
-def replace_chunk(content: str, marker: str, chunk: str, inline: bool = False) -> str:
+def replace_chunk(content: str, marker: str, chunk: str) -> str:
     pattern = re.compile(
         r"<!-- {} starts -->.*<!-- {} ends -->".format(re.escape(marker), re.escape(marker)),
         re.DOTALL,
     )
-    if not inline:
-        chunk = f"\n{chunk}\n"
-    replacement = f"<!-- {marker} starts -->{chunk}<!-- {marker} ends -->"
-    return pattern.sub(replacement, content)
+    return pattern.sub(f"<!-- {marker} starts -->\n{chunk}\n<!-- {marker} ends -->", content)
 
 
 def strip_emoji(text: str) -> str:
@@ -71,23 +68,14 @@ def get_client() -> Github:
     return Github()
 
 
-def fetch_releases_and_stats():
+def fetch_releases():
     gh = get_client()
     user = gh.get_user(USERNAME)
-
-    total_stars = 0
-    total_forks = 0
     releases = []
 
     for repo in user.get_repos(type="owner"):
-        if repo.private:
+        if repo.private or repo.fork:
             continue
-        if not repo.fork:
-            total_stars += repo.stargazers_count
-            total_forks += repo.forks_count
-        else:
-            continue
-
         try:
             for rel in list(repo.get_releases())[:5]:
                 if rel.draft or rel.prerelease:
@@ -112,13 +100,7 @@ def fetch_releases_and_stats():
         if item["repo"] not in seen:
             seen.add(item["repo"])
             unique_releases.append(item)
-
-    stats = {
-        "followers": user.followers,
-        "stars": total_stars,
-        "forks": total_forks,
-    }
-    return unique_releases[:6], stats
+    return unique_releases[:6]
 
 
 if __name__ == "__main__":
@@ -126,16 +108,13 @@ if __name__ == "__main__":
     readme_text = readme_path.read_text(encoding="utf-8")
 
     try:
-        releases, stats = fetch_releases_and_stats()
+        releases = fetch_releases()
         if releases:
             rel_md = "<br>".join(
                 f"• [{r['repo']} {r['release']}]({r['url']}) - {r['published_at']}"
                 for r in releases
             )
             readme_text = replace_chunk(readme_text, "recent_releases", rel_md)
-
-        stats_md = f"{stats['followers']:,} followers, {stats['stars']:,} stars, {stats['forks']:,} forks"
-        readme_text = replace_chunk(readme_text, "github_stats", stats_md, inline=True)
-        readme_path.write_text(readme_text, encoding="utf-8")
+            readme_path.write_text(readme_text, encoding="utf-8")
     except Exception as err:
         print(f"Failed updating README: {err}")
