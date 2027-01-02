@@ -107,6 +107,14 @@ def fetch_releases():
     return unique_releases[:6]
 
 
+def truncate_end(text: str, max_len: int = POST_MAX_LEN) -> str:
+    text = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(text) <= max_len:
+        return text
+    cut = text[: max_len - 3].rsplit(" ", 1)[0]
+    return f"{(cut or text[: max_len - 3]).rstrip(' ,:;.-')}..."
+
+
 def fetch_posts():
     feed = feedparser.parse(FEED_URL)
     posts = []
@@ -119,7 +127,7 @@ def fetch_posts():
         date_str = time.strftime("%Y-%m-%d", parsed) if parsed else ""
         posts.append(
             {
-                "title": truncate_middle(title, POST_MAX_LEN),
+                "title": truncate_end(title, POST_MAX_LEN),
                 "url": url,
                 "published_at": date_str,
             }
