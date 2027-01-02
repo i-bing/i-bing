@@ -2,7 +2,7 @@
 
 My apps: [Toki](https://github.com/i-bing/Toki) is a lightweight native macOS menu bar calendar with lunar almanac, statutory holidays, natural-language quick entry, and one-click meeting join.
 
-Next: [Hufu](https://github.com/i-bing/Hufu) — a macOS proximity key utility *(work in progress)*.
+Next: [Hufu](https://github.com/i-bing/Hufu) — stealth gatekeeper and private networking for personal remote dev servers *(work in progress)*.
 
 <table width="1200px">
 <tr>
