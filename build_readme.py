@@ -10,7 +10,7 @@ USERNAME = "i-bing"
 FEED_URL = "https://i-bing.github.io/feed.xml"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 TITLE_MAX_LEN = 42
-POST_MAX_LEN = 48
+POST_MAX_LEN = 35
 
 EMOJI_RE = re.compile(
     "["
