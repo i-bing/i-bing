@@ -1,12 +1,16 @@
 import os
 import pathlib
 import re
+import time
+import feedparser
 from github import Auth, Github
 
 ROOT = pathlib.Path(__file__).parent.resolve()
 USERNAME = "i-bing"
+FEED_URL = "https://i-bing.github.io/feed.xml"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 TITLE_MAX_LEN = 42
+POST_MAX_LEN = 48
 
 EMOJI_RE = re.compile(
     "["
@@ -103,9 +107,30 @@ def fetch_releases():
     return unique_releases[:6]
 
 
+def fetch_posts():
+    feed = feedparser.parse(FEED_URL)
+    posts = []
+    for entry in (feed.entries or [])[:6]:
+        title = strip_emoji(entry.get("title", "")).strip()
+        url = (entry.get("link") or "").strip()
+        if not title or not url:
+            continue
+        parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+        date_str = time.strftime("%Y-%m-%d", parsed) if parsed else ""
+        posts.append(
+            {
+                "title": truncate_middle(title, POST_MAX_LEN),
+                "url": url,
+                "published_at": date_str,
+            }
+        )
+    return posts
+
+
 if __name__ == "__main__":
     readme_path = ROOT / "README.md"
     readme_text = readme_path.read_text(encoding="utf-8")
+    updated = False
 
     try:
         releases = fetch_releases()
@@ -115,6 +140,23 @@ if __name__ == "__main__":
                 for r in releases
             )
             readme_text = replace_chunk(readme_text, "recent_releases", rel_md)
-            readme_path.write_text(readme_text, encoding="utf-8")
+            updated = True
     except Exception as err:
-        print(f"Failed updating README: {err}")
+        print(f"Failed updating releases: {err}")
+
+    try:
+        posts = fetch_posts()
+        if posts:
+            posts_md = "<br>".join(
+                f"• [{p['title']}]({p['url']}) - {p['published_at']}"
+                if p["published_at"]
+                else f"• [{p['title']}]({p['url']})"
+                for p in posts
+            )
+            readme_text = replace_chunk(readme_text, "recent_posts", posts_md)
+            updated = True
+    except Exception as err:
+        print(f"Failed updating posts: {err}")
+
+    if updated:
+        readme_path.write_text(readme_text, encoding="utf-8")
