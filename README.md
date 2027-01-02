@@ -11,7 +11,7 @@ Up next: [Hufu](https://github.com/i-bing/Hufu) — proximity auto-lock/unlock a
 **Latest Releases**
 
 <!-- recent_releases starts -->
-• [Toki V0.0.3](https://github.com/i-bing/Toki/releases/tag/v0.0.3) - 2026-12-31
+• [Toki V0.1.0](https://github.com/i-bing/Toki/releases/tag/v0.1.0) - 2027-01-02
 <!-- recent_releases ends -->
 
 </td>
