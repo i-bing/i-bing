@@ -18,7 +18,7 @@ My apps: [Toki](https://github.com/i-bing/Toki) is a lightweight native macOS me
 **Recent Posts**
 
 <!-- recent_posts starts -->
-• [Why I Built Toki: Everything...](https://i-bing.github.io/posts/why-i-built-toki-macos-calendar.html) - 2027-01-02<br>• [Less Noise, More Craft:...](https://i-bing.github.io/posts/less-noise-more-craft-local-first-tools.html) - 2026-12-31
+• [Why I Built Toki: Everything...](https://i-bing.github.io/posts/why-i-built-toki-macos-calendar.html) - 2027-01-02<br>• [Less Noise, More Craft...](https://i-bing.github.io/posts/less-noise-more-craft-local-first-tools.html) - 2026-12-31
 <!-- recent_posts ends -->
 
 </td>
