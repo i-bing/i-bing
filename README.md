@@ -18,7 +18,7 @@ My apps: [Toki](https://github.com/i-bing/Toki) is a lightweight native macOS me
 **Recent Posts**
 
 <!-- recent_posts starts -->
-• [Building Toki: Crafting an 18 MB Native macOS...](https://i-bing.github.io/posts/building-toki-native-macos-calendar.html) - 2027-01-02<br>• [Less Noise, More Craft: Why Local-First Tools...](https://i-bing.github.io/posts/less-noise-more-craft-local-first-tools.html) - 2026-12-31
+• [Building Toki: Crafting...lendar in Pure Swift 6](https://i-bing.github.io/posts/building-toki-native-macos-calendar.html) - 2027-01-02<br>• [Less Noise, More Craft:...cal-First Tools Matter](https://i-bing.github.io/posts/less-noise-more-craft-local-first-tools.html) - 2026-12-31
 <!-- recent_posts ends -->
 
 </td>
