@@ -7,7 +7,7 @@ from github import Auth, Github
 
 ROOT = pathlib.Path(__file__).parent.resolve()
 USERNAME = "i-bing"
-FEED_URL = "https://i-bing.github.io/feed.xml"
+FEED_URL = "https://gophers.work/feed.xml"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 TITLE_MAX_LEN = 42
 POST_MAX_LEN = 35

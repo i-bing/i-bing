@@ -20,7 +20,7 @@ Next: [Hufu](https://github.com/i-bing/Hufu) — stealth gatekeeper and private 
 **Recent Posts**
 
 <!-- recent_posts starts -->
-• [Why I Built Toki: Everything...](https://i-bing.github.io/posts/why-i-built-toki-macos-calendar.html) - 2027-01-02<br>• [Less Noise, More Craft...](https://i-bing.github.io/posts/less-noise-more-craft-local-first-tools.html) - 2026-12-31
+• [Why I Built Toki: Everything...](https://gophers.work/posts/why-i-built-toki-macos-calendar.html) - 2027-01-02<br>• [Less Noise, More Craft...](https://gophers.work/posts/less-noise-more-craft-local-first-tools.html) - 2026-12-31
 <!-- recent_posts ends -->
 
 </td>
